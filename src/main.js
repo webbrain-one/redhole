@@ -27,9 +27,12 @@ document.onreadystatechange = async () => {
 
   const blackholeDate = new Date(cursusBeginDate);
 
+  const frozenDays = profile.frozen_days || 0;
+
   blackholeDate.setDate(
     cursusBeginDate.getDate() +
-      (BLACKHOLE_PER_MILESTONE_FROM_START[profile.milestone] - 1)
+      (BLACKHOLE_PER_MILESTONE_FROM_START[profile.milestone] - 1) +
+      frozenDays
   );
 
   const textSelector = document.querySelector(
